@@ -144,7 +144,8 @@
       padding: 1px 6px;
       border-radius: 5px;
       color: var(--text);
-      word-break: break-all;
+      overflow-wrap: break-word;
+      word-break: normal;
     }
 
     /* Filter Bar */
@@ -195,7 +196,7 @@
     /* App Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
       gap: 18px;
     }
 
@@ -263,17 +264,15 @@
     }
 
     .status-pill {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.05em;
       text-transform: uppercase;
       padding: 4px 10px;
       border-radius: 999px;
-      backdrop-filter: blur(8px);
       border: 1px solid transparent;
     }
 
@@ -546,11 +545,11 @@
       <article class="card" data-kind="game">
         <div class="stage" data-zoom="assets/loopjack-shot-01.webp" data-caption="LOOPJACK — 1978 Desk-Teletype Tactical Heist">
           <img class="stage-bg" src="assets/loopjack-shot-01.webp" alt="" aria-hidden="true" />
-          <span class="status-pill status-live">Closed Testing · v2.0.0</span>
           <img class="stage-shot" src="assets/loopjack-shot-01.webp" alt="LOOPJACK first Play Store screenshot" loading="eager" />
           <span class="zoom-hint">Tap to zoom</span>
         </div>
         <div class="card-body">
+          <span class="status-pill status-live">Closed Testing · v2.0.0</span>
           <div class="app-head">
             <img class="app-icon" src="assets/loopjack-icon.webp" alt="LOOPJACK icon" />
             <div class="app-meta">
@@ -586,11 +585,11 @@
       <article class="card" data-kind="app">
         <div class="stage" data-zoom="assets/folio-shot-01.webp" data-caption="Folio: Book &amp; Reading Tracker — Group Reading Challenges">
           <img class="stage-bg" src="assets/folio-shot-01.webp" alt="" aria-hidden="true" />
-          <span class="status-pill status-upcoming">Upcoming · Closed Test Soon</span>
           <img class="stage-shot" src="assets/folio-shot-01.webp" alt="Folio first Play Store screenshot" loading="eager" />
           <span class="zoom-hint">Tap to zoom</span>
         </div>
         <div class="card-body">
+          <span class="status-pill status-upcoming">Upcoming · Closed Test Soon</span>
           <div class="app-head">
             <img class="app-icon" src="assets/folio-icon.webp" alt="Folio icon" />
             <div class="app-meta">
@@ -626,11 +625,11 @@
       <article class="card" data-kind="game">
         <div class="stage" data-zoom="assets/pawandcrown-shot-01.webp" data-caption="Paw &amp; Crown — Portrait Turn-Based Tactical RPG">
           <img class="stage-bg" src="assets/pawandcrown-shot-01.webp" alt="" aria-hidden="true" />
-          <span class="status-pill status-live">Closed Testing · v1.4.0</span>
           <img class="stage-shot" src="assets/pawandcrown-shot-01.webp" alt="Paw &amp; Crown first Play Store screenshot" loading="lazy" />
           <span class="zoom-hint">Tap to zoom</span>
         </div>
         <div class="card-body">
+          <span class="status-pill status-live">Closed Testing · v1.4.0</span>
           <div class="app-head">
             <img class="app-icon" src="assets/pawandcrown-icon.webp" alt="Paw &amp; Crown icon" />
             <div class="app-meta">
@@ -666,11 +665,11 @@
       <article class="card" data-kind="game">
         <div class="stage landscape" data-zoom="assets/twilightdrift-shot-01.webp" data-caption="Twilight Drift — Calm Gliding &amp; Focus Companion">
           <img class="stage-bg" src="assets/twilightdrift-shot-01.webp" alt="" aria-hidden="true" />
-          <span class="status-pill status-live">Closed Testing · v1.0.0</span>
           <img class="stage-shot" src="assets/twilightdrift-shot-01.webp" alt="Twilight Drift first Play Store screenshot" loading="lazy" />
           <span class="zoom-hint">Tap to zoom</span>
         </div>
         <div class="card-body">
+          <span class="status-pill status-live">Closed Testing · v1.0.0</span>
           <div class="app-head">
             <img class="app-icon" src="assets/twilightdrift-icon.webp" alt="Twilight Drift icon" />
             <div class="app-meta">
