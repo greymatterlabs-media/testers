@@ -78,29 +78,39 @@
       letter-spacing: -0.02em;
     }
 
-    .intro {
-      margin: 14px 0 0;
+    .group-gate {
+      margin-top: 28px;
+      padding: 20px 24px;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 24px;
+      flex-wrap: wrap;
+    }
+
+    .group-gate-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .group-gate-title {
       font-size: 15px;
-      color: var(--muted);
-      max-width: 48ch;
-    }
-
-    .copy-email {
-      appearance: none;
-      background: none;
-      border: none;
-      border-bottom: 1px solid var(--rule-strong);
-      padding: 0 0 1px;
-      font: inherit;
+      font-weight: 600;
       color: var(--ink);
-      cursor: pointer;
-      transition: opacity 140ms ease;
     }
 
-    .copy-email:hover { opacity: 0.65; }
+    .group-gate-sub {
+      font-size: 14px;
+      color: var(--muted);
+    }
 
     .group-nav {
-      margin-top: 24px;
+      margin-top: 28px;
       display: flex;
       gap: 24px;
       font-size: 14px;
@@ -380,6 +390,16 @@
         border-radius: 18px;
       }
 
+      .group-gate {
+        padding: 18px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .group-gate .btn {
+        width: 100%;
+      }
+
       .actions {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -399,9 +419,13 @@
         <span>Grey Matter Labs</span>
       </div>
       <h1>Early Access</h1>
-      <p class="intro">
-        For <button class="copy-email" type="button" id="copy-group" data-email="greymatterlabs-testers@googlegroups.com" title="Click to copy">greymatterlabs-testers@googlegroups.com</button>. Join a test once, then install on Play.
-      </p>
+      <div class="group-gate">
+        <div class="group-gate-copy">
+          <div class="group-gate-title">One-time step for all games &amp; apps</div>
+          <div class="group-gate-sub">Join our Google Group once to unlock every Play Store test link below.</div>
+        </div>
+        <a class="btn btn-primary" id="join-group-btn" href="https://groups.google.com/g/greymatterlabs-testers" target="_blank" rel="noopener">Join Google Group ↗</a>
+      </div>
       <nav class="group-nav" aria-label="Sections">
         <a href="#games">Games (3)</a>
         <a href="#apps">Apps (1)</a>
@@ -503,7 +527,7 @@
     </section>
 
     <footer>
-      <span>Free · No ads · <a href="mailto:greymatterlabs.media@gmail.com">Contact</a></span>
+      <span>Grey Matter Labs · <a href="mailto:greymatterlabs.media@gmail.com">Contact</a></span>
       <div class="footer-privacy">
         <a href="https://greymatterlabs-media.github.io/loopjack-privacy/" target="_blank" rel="noopener">LOOPJACK Privacy</a>
         <a href="https://greymatterlabs-media.github.io/paw-and-crown-privacy/" target="_blank" rel="noopener">Paw &amp; Crown Privacy</a>
@@ -544,17 +568,18 @@
         });
       });
 
-      const copyBtn = document.getElementById("copy-group");
-      if (copyBtn) {
-        const orig = copyBtn.textContent;
-        copyBtn.addEventListener("click", () => {
-          const email = copyBtn.getAttribute("data-email") || "";
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(email).then(() => {
-              copyBtn.textContent = "Copied ✓";
-              setTimeout(() => { copyBtn.textContent = orig; }, 1400);
-            }).catch(() => {});
-          }
+      const groupBtn = document.getElementById("join-group-btn");
+      if (groupBtn) {
+        const GROUP_KEY = "gml_joined_group_v1";
+        const markGroupJoined = () => {
+          groupBtn.textContent = "Google Group Joined ✓";
+          groupBtn.classList.remove("btn-primary");
+          groupBtn.classList.add("btn-joined");
+        };
+        try { if (localStorage.getItem(GROUP_KEY) === "1") markGroupJoined(); } catch (_) {}
+        groupBtn.addEventListener("click", () => {
+          try { localStorage.setItem(GROUP_KEY, "1"); } catch (_) {}
+          markGroupJoined();
         });
       }
 
