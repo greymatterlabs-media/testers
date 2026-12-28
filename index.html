@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grey Matter Labs — Closed Testing Hub</title>
+  <meta name="description" content="One place for Grey Matter Labs Google Play testers to opt in and install all our Android games and apps." />
+  <link rel="icon" type="image/png" href="assets/gml-icon.png" />
+  <style>
+    :root {
+      --bg: #0f1115;
+      --bg-elev: #171a21;
+      --card: #1c2029;
+      --card-hover: #222733;
+      --border: #2c3342;
+      --text: #f3f1ea;
+      --muted: #a6aebf;
+      --accent: #e5a94c;
+      --accent-ink: #1a1204;
+      --accent-soft: rgba(229, 169, 76, 0.14);
+      --green: #5fe38c;
+      --green-soft: rgba(95, 227, 140, 0.14);
+      --amber: #f5b952;
+      --amber-soft: rgba(245, 185, 82, 0.15);
+      --cyan: #67d8ef;
+      --radius: 16px;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(900px 420px at 15% -5%, rgba(124, 92, 255, 0.13), transparent 60%),
+        radial-gradient(760px 380px at 90% 0%, rgba(229, 169, 76, 0.11), transparent 58%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(180deg, rgba(28, 32, 41, 0.94), rgba(23, 26, 33, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .studio-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #0d1017;
+    }
+
+    .brand-copy { flex: 1; min-width: 220px; }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(22px, 3.6vw, 30px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 68ch;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+
+    .step {
+      background: rgba(15, 17, 21, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(229, 169, 76, 0.42);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-text {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .step-text strong { color: var(--text); }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    /* Filter Bar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 22px 0 16px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+
+    .filter-btn:hover {
+      border-color: rgba(229, 169, 76, 0.45);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .count-note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* App Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(229, 169, 76, 0.42);
+      background: var(--card-hover);
+    }
+
+    .card.hidden { display: none; }
+
+    /* Illustration Stage (First image from each Play Store listing) */
+    .stage {
+      position: relative;
+      height: 290px;
+      overflow: hidden;
+      background: #10131a;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      cursor: zoom-in;
+    }
+
+    .stage-bg {
+      position: absolute;
+      inset: -24px;
+      width: calc(100% + 48px);
+      height: calc(100% + 48px);
+      object-fit: cover;
+      filter: blur(22px) saturate(1.15) brightness(0.42);
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .stage-shot {
+      position: relative;
+      z-index: 1;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .stage.landscape .stage-shot {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .status-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      border: 1px solid transparent;
+    }
+
+    .status-live {
+      background: rgba(15, 34, 24, 0.86);
+      color: var(--green);
+      border-color: rgba(95, 227, 140, 0.45);
+    }
+
+    .status-upcoming {
+      background: rgba(38, 28, 12, 0.88);
+      color: var(--amber);
+      border-color: rgba(245, 185, 82, 0.48);
+    }
+
+    .zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      z-index: 2;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.82);
+      background: rgba(12, 14, 18, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 3px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .app-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .app-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #10131a;
+    }
+
+    .app-meta { min-width: 0; flex: 1; }
+    .app-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    .app-cat {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .tagline {
+      margin: 0;
+      font-size: 14px;
+      color: #d6dbe6;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 3px 8px;
+      border-radius: 7px;
+    }
+
+    .actions {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      border: 1px solid transparent;
+      transition: opacity 140ms ease, transform 120ms ease, border-color 140ms ease;
+    }
+
+    .btn:active { transform: scale(0.99); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .btn-primary:hover { opacity: 0.92; }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.10);
+    }
+
+    .btn-upcoming {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: rgba(245, 185, 82, 0.42);
+    }
+    .btn-upcoming:hover {
+      background: rgba(245, 185, 82, 0.22);
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .card-foot a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+    .card-foot a:hover { text-decoration: underline; }
+
+    /* Footer */
+    footer {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(7, 9, 13, 0.90);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      max-width: min(92vw, 960px);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+    }
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .lightbox-close {
+      appearance: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="brand-row">
+        <img class="studio-icon" src="assets/gml-icon.png" alt="Grey Matter Labs" />
+        <div class="brand-copy">
+          <div class="eyebrow">Grey Matter Labs · Google Play Closed Testing</div>
+          <h1>Early Access Games &amp; Apps Hub</h1>
+          <p class="subtitle">
+            One bookmark for members of <span class="mono">greymatterlabs-testers@googlegroups.com</span>.
+            Google Play keeps Closed Testing apps hidden until you opt in once per title — use the links below to join and install any release.
+          </p>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <div class="step-text">
+            <strong>Use your tester Google account</strong> — the same email subscribed to <span class="mono">greymatterlabs-testers@googlegroups.com</span>.
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <div class="step-text">
+            <strong>Tap "Become a Tester" once per app</strong> to unlock Closed Testing access on Google Play.
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <div class="step-text">
+            <strong>Tap "Open in Play Store"</strong> to install and receive automatic closed-beta updates.
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="filters" role="tablist" aria-label="Filter catalog">
+        <button class="filter-btn active" type="button" data-filter="all">All (4)</button>
+        <button class="filter-btn" type="button" data-filter="game">Games (3)</button>
+        <button class="filter-btn" type="button" data-filter="app">Apps (1)</button>
+      </div>
+      <div class="count-note">All releases: Free · Zero Ads · Offline-Friendly</div>
+    </div>
+
+    <section class="grid" id="catalog">
+      <!-- 1. LOOPJACK (Most Recent Release: v2.0.0) -->
+      <article class="card" data-kind="game">
+        <div class="stage" data-zoom="assets/loopjack-shot-01.webp" data-caption="LOOPJACK — 1978 Desk-Teletype Tactical Heist">
+          <img class="stage-bg" src="assets/loopjack-shot-01.webp" alt="" aria-hidden="true" />
+          <span class="status-pill status-live">Closed Testing · v2.0.0</span>
+          <img class="stage-shot" src="assets/loopjack-shot-01.webp" alt="LOOPJACK first Play Store screenshot" loading="eager" />
+          <span class="zoom-hint">Tap to zoom</span>
+        </div>
+        <div class="card-body">
+          <div class="app-head">
+            <img class="app-icon" src="assets/loopjack-icon.webp" alt="LOOPJACK icon" />
+            <div class="app-meta">
+              <h2 class="app-title">LOOPJACK</h2>
+              <div class="app-cat">Game · Tactical Time-Loop Heist Puzzle</div>
+            </div>
+          </div>
+          <p class="tagline">
+            1978 time-loop heist puzzle. Drop into 0.25x SLO-MO, hack security systems, and sync your magnetic Time-Clone to crack 5 European vaults.
+          </p>
+          <div class="chips">
+            <span class="chip">0.25x SLO-MO</span>
+            <span class="chip">Echo-Tape Clones</span>
+            <span class="chip">5 Vaults</span>
+            <span class="chip">Field Manual</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://play.google.com/apps/testing/com.greymatterlabs.loopjack" target="_blank" rel="noopener">
+              Step 1 · Become a Tester (Opt-In)
+            </a>
+            <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.greymatterlabs.loopjack" target="_blank" rel="noopener">
+              Step 2 · Open in Google Play
+            </a>
+          </div>
+          <div class="card-foot">
+            <span>com.greymatterlabs.loopjack</span>
+            <a href="https://greymatterlabs-media.github.io/loopjack-privacy/" target="_blank" rel="noopener">Privacy</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Folio (Upcoming Closed Testing) -->
+      <article class="card" data-kind="app">
+        <div class="stage" data-zoom="assets/folio-shot-01.webp" data-caption="Folio: Book &amp; Reading Tracker — Group Reading Challenges">
+          <img class="stage-bg" src="assets/folio-shot-01.webp" alt="" aria-hidden="true" />
+          <span class="status-pill status-upcoming">Upcoming · Closed Test Soon</span>
+          <img class="stage-shot" src="assets/folio-shot-01.webp" alt="Folio first Play Store screenshot" loading="eager" />
+          <span class="zoom-hint">Tap to zoom</span>
+        </div>
+        <div class="card-body">
+          <div class="app-head">
+            <img class="app-icon" src="assets/folio-icon.webp" alt="Folio icon" />
+            <div class="app-meta">
+              <h2 class="app-title">Folio: Book &amp; Reading Tracker</h2>
+              <div class="app-cat">App · Books &amp; Reference</div>
+            </div>
+          </div>
+          <p class="tagline">
+            Personal reading log, bookshelf, rich monthly Ex Libris insights, and shared group reading challenges with friends — log once, sync every challenge.
+          </p>
+          <div class="chips">
+            <span class="chip">Group Challenges</span>
+            <span class="chip">Monthly Ex Libris</span>
+            <span class="chip">Books &amp; Comics</span>
+            <span class="chip">Zero Ads</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-upcoming" href="https://play.google.com/apps/testing/com.greymatterlabs.folio" target="_blank" rel="noopener">
+              Upcoming · Closed Test Opt-In Link
+            </a>
+            <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.greymatterlabs.folio" target="_blank" rel="noopener">
+              Google Play Listing (Activates at Launch)
+            </a>
+          </div>
+          <div class="card-foot">
+            <span>com.greymatterlabs.folio</span>
+            <a href="https://greymatterlabs-media.github.io/folio-privacy/" target="_blank" rel="noopener">Privacy</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Paw & Crown -->
+      <article class="card" data-kind="game">
+        <div class="stage" data-zoom="assets/pawandcrown-shot-01.webp" data-caption="Paw &amp; Crown — Portrait Turn-Based Tactical RPG">
+          <img class="stage-bg" src="assets/pawandcrown-shot-01.webp" alt="" aria-hidden="true" />
+          <span class="status-pill status-live">Closed Testing · v1.4.0</span>
+          <img class="stage-shot" src="assets/pawandcrown-shot-01.webp" alt="Paw &amp; Crown first Play Store screenshot" loading="lazy" />
+          <span class="zoom-hint">Tap to zoom</span>
+        </div>
+        <div class="card-body">
+          <div class="app-head">
+            <img class="app-icon" src="assets/pawandcrown-icon.webp" alt="Paw &amp; Crown icon" />
+            <div class="app-meta">
+              <h2 class="app-title">Paw &amp; Crown</h2>
+              <div class="app-cat">Game · Turn-Based Tactical RPG</div>
+            </div>
+          </div>
+          <p class="tagline">
+            Lead Sir Pip's woodland heroes in a charming, hand-painted turn-based tactical RPG with a 7-chapter campaign, Pass &amp; Play, and Cloud Map Workshop.
+          </p>
+          <div class="chips">
+            <span class="chip">7-Chapter Campaign</span>
+            <span class="chip">Map Workshop</span>
+            <span class="chip">2P–4P Pass &amp; Play</span>
+            <span class="chip">Zero Luck</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://play.google.com/apps/testing/com.greymatterlabs.pawandcrown" target="_blank" rel="noopener">
+              Step 1 · Become a Tester (Opt-In)
+            </a>
+            <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.greymatterlabs.pawandcrown" target="_blank" rel="noopener">
+              Step 2 · Open in Google Play
+            </a>
+          </div>
+          <div class="card-foot">
+            <span>com.greymatterlabs.pawandcrown</span>
+            <a href="https://greymatterlabs-media.github.io/paw-and-crown-privacy/" target="_blank" rel="noopener">Privacy</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Twilight Drift -->
+      <article class="card" data-kind="game">
+        <div class="stage landscape" data-zoom="assets/twilightdrift-shot-01.webp" data-caption="Twilight Drift — Calm Gliding &amp; Focus Companion">
+          <img class="stage-bg" src="assets/twilightdrift-shot-01.webp" alt="" aria-hidden="true" />
+          <span class="status-pill status-live">Closed Testing · v1.0.0</span>
+          <img class="stage-shot" src="assets/twilightdrift-shot-01.webp" alt="Twilight Drift first Play Store screenshot" loading="lazy" />
+          <span class="zoom-hint">Tap to zoom</span>
+        </div>
+        <div class="card-body">
+          <div class="app-head">
+            <img class="app-icon" src="assets/twilightdrift-icon.webp" alt="Twilight Drift icon" />
+            <div class="app-meta">
+              <h2 class="app-title">Twilight Drift</h2>
+              <div class="app-cat">Game · Meditative Arcade &amp; Focus</div>
+            </div>
+          </div>
+          <p class="tagline">
+            Glide paper vessels through glowing sky portals across six ever-shifting twilight skies above a mirror canyon river, with Zen Focus Mode &amp; ambient music.
+          </p>
+          <div class="chips">
+            <span class="chip">5 Paper Vessels</span>
+            <span class="chip">6 Shifting Skies</span>
+            <span class="chip">Zen Focus Mode</span>
+            <span class="chip">Offline</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://play.google.com/apps/testing/com.greymatterlabs.twilightdrift" target="_blank" rel="noopener">
+              Step 1 · Become a Tester (Opt-In)
+            </a>
+            <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.greymatterlabs.twilightdrift" target="_blank" rel="noopener">
+              Step 2 · Open in Google Play
+            </a>
+          </div>
+          <div class="card-foot">
+            <span>com.greymatterlabs.twilightdrift</span>
+            <a href="https://greymatterlabs-media.github.io/twilight-drift-privacy/" target="_blank" rel="noopener">Privacy</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <div>
+        <strong>Grey Matter Labs</strong> · Testers Group: <span class="mono">greymatterlabs-testers@googlegroups.com</span>
+      </div>
+      <div>
+        Feedback or need an invite? <a href="mailto:greymatterlabs.media@gmail.com">greymatterlabs.media@gmail.com</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <div class="lightbox-inner">
+      <img id="lb-img" src="" alt="" />
+      <div class="lightbox-bar">
+        <span id="lb-cap"></span>
+        <button class="lightbox-close" id="lb-close" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll(".filter-btn");
+      const cards = document.querySelectorAll(".card");
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          buttons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const f = btn.getAttribute("data-filter");
+          cards.forEach((c) => {
+            const match = f === "all" || c.getAttribute("data-kind") === f;
+            c.classList.toggle("hidden", !match);
+          });
+        });
+      });
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lb-img");
+      const lbCap = document.getElementById("lb-cap");
+      const lbClose = document.getElementById("lb-close");
+
+      document.querySelectorAll(".stage[data-zoom]").forEach((st) => {
+        st.addEventListener("click", () => {
+          lbImg.src = st.getAttribute("data-zoom");
+          lbCap.textContent = st.getAttribute("data-caption") || "";
+          lb.classList.add("open");
+        });
+      });
+
+      function closeLb() {
+        lb.classList.remove("open");
+      }
+      lbClose.addEventListener("click", closeLb);
+      lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb(); });
+    })();
+  </script>
+</body>
+</html>
