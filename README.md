@@ -1,10 +1,10 @@
-# Grey Matter Labs — Closed Testing Hub
+# Grey Matter Labs — Early Access Catalog
 
 Live GitHub Pages hub for members of `greymatterlabs-testers@googlegroups.com`:
 **https://greymatterlabs-media.github.io/testers/**
 
-Lists all Grey Matter Labs Android games & apps with one-click Google Play Closed Testing opt-in and store links:
-- **LOOPJACK** (`com.greymatterlabs.loopjack`) — Closed Testing (`v2.0.0`)
-- **Folio: Book & Reading Tracker** (`com.greymatterlabs.folio`) — Upcoming Closed Testing
-- **Paw & Crown** (`com.greymatterlabs.pawandcrown`) — Closed Testing (`v1.4.0`)
-- **Twilight Drift** (`com.greymatterlabs.twilightdrift`) — Closed Testing (`v1.0.0`)
+All 4 Grey Matter Labs Android releases live in Google Play Closed Testing:
+- **LOOPJACK** (`com.greymatterlabs.loopjack`) — `v2.0`
+- **Folio** (`com.greymatterlabs.folio`) — `v1.0`
+- **Paw & Crown** (`com.greymatterlabs.pawandcrown`) — `v1.4`
+- **Twilight Drift** (`com.greymatterlabs.twilightdrift`) — `v1.0`
