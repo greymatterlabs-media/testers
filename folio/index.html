@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Folio — Early Access Install Guide</title>
+  <meta name="description" content="Install Folio on Android (Google Play Early Access) or open instantly on iPhone and desktop web." />
+  <link rel="icon" type="image/webp" href="../assets/folio-icon.webp" />
+
+  <!-- Open Graph / WhatsApp link preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Grey Matter Labs" />
+  <meta property="og:title" content="Folio — Book & Reading Tracker (Install Guide)" />
+  <meta property="og:description" content="3 quick steps to install Folio on Android, or open instantly on iPhone & desktop web." />
+  <meta property="og:url" content="https://greymatterlabs-media.github.io/testers/folio/" />
+  <meta property="og:image" content="https://greymatterlabs-media.github.io/testers/assets/folio-og.png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="500" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Red+Hat+Mono:wght@500;600&family=Yrsa:wght@500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --canvas: #F5EFE6;
+      --alcove: #EFE7DB;
+      --paper: #FFFDF9;
+      --cedar: #6B4226;
+      --cedar-hover: #56341D;
+      --cedar-shelf: #986E4A;
+      --sage: #4B6547;
+      --sage-soft: rgba(75, 101, 71, 0.09);
+      --sage-border: rgba(75, 101, 71, 0.34);
+      --terracotta: #A64E2D;
+      --ink: #211A14;
+      --muted: #51443D;
+      --rule: rgba(128, 112, 105, 0.24);
+      --rule-strong: rgba(128, 112, 105, 0.42);
+      --font-serif: "Yrsa", Georgia, "Times New Roman", serif;
+      --font-sans: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "Red Hat Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: clamp(28px, 6vw, 60px) clamp(18px, 5vw, 32px) 72px;
+    }
+
+    /* Top back breadcrumb */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: clamp(28px, 5vw, 44px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      transition: color 140ms ease;
+    }
+
+    .brand:hover { color: var(--ink); }
+
+    .brand img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--rule);
+      object-fit: cover;
+      background: #141720;
+    }
+
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(107, 66, 38, 0.08);
+      border: 1px solid rgba(107, 66, 38, 0.28);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--cedar);
+      text-transform: uppercase;
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .hero-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      border: 1px solid var(--rule-strong);
+      box-shadow: 0 10px 24px -14px rgba(33, 26, 20, 0.35);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .hero-copy h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 6vw, 42px);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-copy p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 480px;
+    }
+
+    /* Platform toggle pills */
+    .platform-switch {
+      display: inline-flex;
+      padding: 4px;
+      background: var(--alcove);
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      margin-bottom: 24px;
+      gap: 4px;
+    }
+
+    .platform-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 140ms ease, color 140ms ease;
+    }
+
+    .platform-tab[aria-selected="true"] {
+      background: var(--cedar);
+      color: var(--paper);
+    }
+
+    /* Cards & Stepper */
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 20px;
+      padding: clamp(20px, 4vw, 28px);
+      box-shadow: 0 8px 24px -20px rgba(33, 26, 20, 0.25);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .section-sub {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      gap: 14px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--canvas);
+      border: 1px solid var(--rule);
+      transition: border-color 150ms ease, background 150ms ease;
+    }
+
+    .step.is-done {
+      background: var(--sage-soft);
+      border-color: var(--sage-border);
+    }
+
+    .step.is-next {
+      border-color: var(--cedar);
+      background: var(--paper);
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--alcove);
+      border: 1px solid var(--rule-strong);
+      color: var(--cedar);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step.is-done .step-num {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: var(--paper);
+    }
+
+    .step-body {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .step-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .step-actions {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--cedar);
+      color: var(--paper);
+    }
+
+    .btn-primary:hover { background: var(--cedar-hover); }
+
+    .btn-outline {
+      background: var(--paper);
+      color: var(--cedar);
+      border-color: var(--rule-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cedar);
+      background: var(--alcove);
+    }
+
+    .btn-done {
+      background: var(--sage-soft);
+      color: var(--sage);
+      border-color: var(--sage-border);
+    }
+
+    .note {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--alcove);
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .note strong { color: var(--ink); }
+
+    /* Web / iOS panel */
+    .web-hero {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .web-hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .ios-tip {
+      margin-top: 6px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--canvas);
+      border: 1px solid var(--rule);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .ios-tip strong { color: var(--ink); }
+
+    /* Quick start & preview */
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .tip-tile {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--canvas);
+      border: 1px solid var(--rule);
+    }
+
+    .tip-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--cedar);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .tip-tile p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .tip-tile a {
+      color: var(--cedar);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Screenshot preview strip */
+    .preview-card {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 22px;
+      align-items: center;
+    }
+
+    .plate {
+      background: var(--alcove);
+      padding: 10px;
+      border-radius: 14px;
+      cursor: zoom-in;
+      transition: transform 160ms ease;
+    }
+
+    .plate:hover { transform: translateY(-2px); }
+
+    .plate img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 10px 22px -14px rgba(33, 26, 20, 0.35);
+    }
+
+    .preview-points {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .preview-points strong { color: var(--ink); }
+
+    .hidden { display: none !important; }
+
+    /* Footer */
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 140ms ease;
+    }
+
+    footer a:hover { color: var(--cedar); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 20, 16, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 100;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 12px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    @media (max-width: 600px) {
+      .hero { align-items: flex-start; }
+      .hero-icon { width: 58px; height: 58px; border-radius: 14px; }
+      .tips-grid { grid-template-columns: 1fr; }
+      .preview-card { grid-template-columns: 1fr; }
+      .plate { max-width: 240px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="../">
+        <img src="../assets/gml-icon.png" alt="Grey Matter Labs" />
+        <span>← Grey Matter Labs</span>
+      </a>
+      <span class="stamp">Early Access</span>
+    </header>
+
+    <section class="hero">
+      <img class="hero-icon" src="../assets/folio-icon.webp" alt="Folio app icon" />
+      <div class="hero-copy">
+        <h1>Folio</h1>
+        <p>Personal reading log, bookshelf, insights, and shared reading challenges with friends.</p>
+      </div>
+    </section>
+
+    <div class="platform-switch" role="tablist" aria-label="Choose your device">
+      <button class="platform-tab" id="tab-android" role="tab" aria-selected="true" aria-controls="panel-android" type="button">
+        Android App
+      </button>
+      <button class="platform-tab" id="tab-web" role="tab" aria-selected="false" aria-controls="panel-web" type="button">
+        iPhone &amp; Web
+      </button>
+    </div>
+
+    <div class="stack">
+      <!-- ANDROID FLOW -->
+      <section class="card" id="panel-android" role="tabpanel" aria-labelledby="tab-android">
+        <div class="section-head">
+          <h2 class="section-title">Install on Android</h2>
+          <span class="section-sub">3 STEPS · GOOGLE PLAY</span>
+        </div>
+
+        <div class="steps">
+          <div class="step is-next" id="step-1">
+            <div class="step-num" id="step-1-num">1</div>
+            <div class="step-body">
+              <h3 class="step-title">Join the Early Access Google Group</h3>
+              <p class="step-desc">One-time step so Google Play unlocks the app for your account. Make sure you join using the same Gmail signed into Play Store.</p>
+              <div class="step-actions">
+                <a class="btn btn-primary" id="btn-step-1" href="https://groups.google.com/g/greymatterlabs-testers" target="_blank" rel="noopener">
+                  Join Google Group ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="step" id="step-2">
+            <div class="step-num" id="step-2-num">2</div>
+            <div class="step-body">
+              <h3 class="step-title">Opt in to Folio Early Access</h3>
+              <p class="step-desc">Open the Google Play testing page and tap <strong>Become a tester</strong>.</p>
+              <div class="step-actions">
+                <a class="btn btn-outline" id="btn-step-2" href="https://play.google.com/apps/testing/com.greymatterlabs.folio" target="_blank" rel="noopener">
+                  Become a Tester ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="step" id="step-3">
+            <div class="step-num" id="step-3-num">3</div>
+            <div class="step-body">
+              <h3 class="step-title">Install Folio from Google Play</h3>
+              <p class="step-desc">Open Folio on the Play Store and tap <strong>Install</strong>.</p>
+              <div class="step-actions">
+                <a class="btn btn-outline" id="btn-step-3" href="https://play.google.com/store/apps/details?id=com.greymatterlabs.folio" target="_blank" rel="noopener">
+                  Open Play Store ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="note">
+          <strong>See "Item not found" on Play Store?</strong> Check that Google Play is signed into the exact Gmail you used in Step 1, or wait a minute after joining the group and tap Step 3 again. You can also use the <a href="https://folio-greymatter.web.app" target="_blank" rel="noopener" style="color: var(--cedar); font-weight: 700;">web app</a> anytime.
+        </div>
+      </section>
+
+      <!-- IPHONE & WEB FLOW -->
+      <section class="card hidden" id="panel-web" role="tabpanel" aria-labelledby="tab-web">
+        <div class="section-head">
+          <h2 class="section-title">Open on iPhone, iPad &amp; Desktop</h2>
+          <span class="section-sub">INSTANT · NO DOWNLOAD</span>
+        </div>
+
+        <div class="web-hero">
+          <p>Use Folio directly in your browser. Your shelf, reading logs, insights, and group challenges sync automatically with the Android app.</p>
+          <div class="step-actions">
+            <a class="btn btn-primary" href="https://folio-greymatter.web.app" target="_blank" rel="noopener">
+              Open Folio Web App ↗
+            </a>
+          </div>
+          <div class="ios-tip">
+            <strong>Install on iPhone or iPad:</strong> Open Folio in Safari, tap the <strong>Share</strong> icon, then choose <strong>Add to Home Screen</strong>.
+          </div>
+        </div>
+      </section>
+
+      <!-- QUICK START -->
+      <section class="card">
+        <div class="section-head">
+          <h2 class="section-title">Once you sign in</h2>
+          <span class="section-sub">QUICK START</span>
+        </div>
+        <div class="tips-grid">
+          <div class="tip-tile">
+            <div class="tip-label">Join a group challenge</div>
+            <p>Open the <strong>Challenges</strong> tab, tap <strong>Join</strong>, and enter the invite code shared in your group chat.</p>
+          </div>
+          <div class="tip-tile">
+            <div class="tip-label">Move from Goodreads</div>
+            <p>Export your library CSV on desktop at <a href="https://www.goodreads.com/review/import" target="_blank" rel="noopener">goodreads.com/review/import</a>, then go to <strong>Shelf → Import</strong> at <a href="https://folio-greymatter.web.app" target="_blank" rel="noopener">folio-greymatter.web.app</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PREVIEW -->
+      <section class="card preview-card">
+        <div class="plate" id="preview-plate" data-zoom="../assets/folio-shot-01.webp">
+          <img src="../assets/folio-shot-01.webp" alt="Folio reading tracker screenshot" loading="lazy" />
+        </div>
+        <div>
+          <h2 class="section-title" style="font-size: 24px;">Calm daily reading</h2>
+          <ul class="preview-points">
+            <li><strong>Log once, sync everywhere:</strong> Every session updates your daily goal, streaks, and active challenges automatically.</li>
+            <li><strong>Your wooden bookshelf:</strong> Track books, articles, and comics across Want to Read, Reading, Finished, and DNF.</li>
+            <li><strong>Free and private:</strong> Zero ads, zero in-app purchases, and works offline.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <span>Grey Matter Labs</span>
+      <div class="footer-links">
+        <a href="../">All Early Access Apps</a>
+        <a href="https://folio-greymatter.web.app" target="_blank" rel="noopener">Web App</a>
+        <a href="https://greymatterlabs-media.github.io/folio-privacy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="mailto:greymatterlabs.media@gmail.com">Contact</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <img id="lb-img" src="" alt="Folio screenshot enlarged" />
+  </div>
+
+  <script>
+    (function () {
+      const tabAndroid = document.getElementById("tab-android");
+      const tabWeb = document.getElementById("tab-web");
+      const panelAndroid = document.getElementById("panel-android");
+      const panelWeb = document.getElementById("panel-web");
+
+      function selectPlatform(platform) {
+        const isAndroid = platform === "android";
+        tabAndroid.setAttribute("aria-selected", String(isAndroid));
+        tabWeb.setAttribute("aria-selected", String(!isAndroid));
+        panelAndroid.classList.toggle("hidden", !isAndroid);
+        panelWeb.classList.toggle("hidden", isAndroid);
+      }
+
+      tabAndroid.addEventListener("click", () => selectPlatform("android"));
+      tabWeb.addEventListener("click", () => selectPlatform("web"));
+
+      // Auto-select iPhone & Web on iOS devices; default to Android elsewhere
+      const ua = navigator.userAgent || "";
+      if (/iPhone|iPad|iPod/i.test(ua)) {
+        selectPlatform("web");
+      }
+
+      // Sync step progress with the main Grey Matter Labs Testers Hub storage keys
+      const GROUP_KEY = "gml_joined_group_v1";
+      const TESTS_KEY = "gml_joined_tests_v1";
+
+      function readState() {
+        let groupDone = false;
+        let optInDone = false;
+        try {
+          groupDone = localStorage.getItem(GROUP_KEY) === "1";
+          const tests = JSON.parse(localStorage.getItem(TESTS_KEY) || "{}") || {};
+          optInDone = Boolean(tests.folio);
+        } catch (_) {}
+        return { groupDone, optInDone };
+      }
+
+      function renderSteps() {
+        const { groupDone, optInDone } = readState();
+        const s1 = document.getElementById("step-1");
+        const s2 = document.getElementById("step-2");
+        const s3 = document.getElementById("step-3");
+        const n1 = document.getElementById("step-1-num");
+        const n2 = document.getElementById("step-2-num");
+        const b1 = document.getElementById("btn-step-1");
+        const b2 = document.getElementById("btn-step-2");
+        const b3 = document.getElementById("btn-step-3");
+
+        s1.classList.toggle("is-done", groupDone);
+        s1.classList.toggle("is-next", !groupDone);
+        n1.textContent = groupDone ? "✓" : "1";
+        b1.textContent = groupDone ? "Google Group Joined ✓" : "Join Google Group ↗";
+        b1.className = groupDone ? "btn btn-done" : "btn btn-primary";
+
+        s2.classList.toggle("is-done", optInDone);
+        s2.classList.toggle("is-next", groupDone && !optInDone);
+        n2.textContent = optInDone ? "✓" : "2";
+        b2.textContent = optInDone ? "Opted In ✓" : "Become a Tester ↗";
+        b2.className = optInDone
+          ? "btn btn-done"
+          : (groupDone ? "btn btn-primary" : "btn btn-outline");
+
+        s3.classList.toggle("is-next", groupDone && optInDone);
+        b3.className = (groupDone && optInDone) ? "btn btn-primary" : "btn btn-outline";
+      }
+
+      document.getElementById("btn-step-1").addEventListener("click", () => {
+        try { localStorage.setItem(GROUP_KEY, "1"); } catch (_) {}
+        renderSteps();
+      });
+
+      document.getElementById("btn-step-2").addEventListener("click", () => {
+        try {
+          const tests = JSON.parse(localStorage.getItem(TESTS_KEY) || "{}") || {};
+          tests.folio = true;
+          localStorage.setItem(TESTS_KEY, JSON.stringify(tests));
+        } catch (_) {}
+        renderSteps();
+      });
+
+      renderSteps();
+
+      // Lightbox zoom
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lb-img");
+      const plate = document.getElementById("preview-plate");
+      plate.addEventListener("click", () => {
+        lbImg.src = plate.getAttribute("data-zoom");
+        lb.classList.add("open");
+      });
+      lb.addEventListener("click", () => lb.classList.remove("open"));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") lb.classList.remove("open");
+      });
+    })();
+  </script>
+</body>
+</html>
