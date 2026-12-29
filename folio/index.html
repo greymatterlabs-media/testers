@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Folio — Early Access Install Guide</title>
-  <meta name="description" content="Install Folio on Android (Google Play Early Access) or open instantly on iPhone and desktop web." />
+  <title>Folio — Install &amp; Join a Challenge Guide</title>
+  <meta name="description" content="Install Folio on Android or iPhone/Web, and follow the visual step-by-step guide to join a reading challenge with an invite code." />
   <link rel="icon" type="image/webp" href="../assets/folio-icon.webp" />
 
   <!-- Open Graph / WhatsApp link preview -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Grey Matter Labs" />
-  <meta property="og:title" content="Folio — Book & Reading Tracker (Install Guide)" />
-  <meta property="og:description" content="3 quick steps to install Folio on Android, or open instantly on iPhone & desktop web." />
+  <meta property="og:title" content="Folio — Install &amp; Join a Challenge Guide" />
+  <meta property="og:description" content="3 quick steps to install Folio on Android or web, plus an illustrated guide to join a challenge with your invite code." />
   <meta property="og:url" content="https://greymatterlabs-media.github.io/testers/folio/" />
   <meta property="og:image" content="https://greymatterlabs-media.github.io/testers/assets/folio-og.png" />
   <meta property="og:image:width" content="1024" />
@@ -59,9 +59,9 @@
     a { color: inherit; }
 
     .page {
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
-      padding: clamp(28px, 6vw, 60px) clamp(18px, 5vw, 32px) 72px;
+      padding: clamp(28px, 6vw, 56px) clamp(18px, 5vw, 32px) 72px;
     }
 
     /* Top back breadcrumb */
@@ -70,7 +70,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: clamp(28px, 5vw, 44px);
+      margin-bottom: clamp(24px, 5vw, 40px);
     }
 
     .brand {
@@ -142,17 +142,65 @@
       margin: 6px 0 0;
       color: var(--muted);
       font-size: 15px;
-      max-width: 480px;
+      max-width: 500px;
     }
 
-    /* Platform toggle pills */
+    /* Top-level guide tabs */
+    .guide-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 5px;
+      background: var(--alcove);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      margin-bottom: 22px;
+      gap: 5px;
+    }
+
+    .guide-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 11px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 150ms ease, color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .guide-tab:hover { color: var(--ink); }
+
+    .guide-tab[aria-selected="true"] {
+      background: var(--paper);
+      color: var(--cedar);
+      box-shadow: 0 4px 12px -6px rgba(33, 26, 20, 0.24), inset 0 0 0 1px var(--rule);
+    }
+
+    .guide-tab .tab-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(107, 66, 38, 0.08);
+      color: var(--cedar);
+    }
+
+    /* Sub-platform toggle pills inside Install tab */
     .platform-switch {
       display: inline-flex;
       padding: 4px;
       background: var(--alcove);
       border: 1px solid var(--rule);
       border-radius: 999px;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
       gap: 4px;
     }
 
@@ -164,7 +212,7 @@
       font-family: var(--font-sans);
       font-size: 13.5px;
       font-weight: 700;
-      padding: 8px 16px;
+      padding: 7px 15px;
       border-radius: 999px;
       cursor: pointer;
       transition: background 140ms ease, color 140ms ease;
@@ -189,7 +237,7 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       flex-wrap: wrap;
     }
 
@@ -206,6 +254,12 @@
       font-size: 11.5px;
       color: var(--muted);
       letter-spacing: 0.03em;
+    }
+
+    .section-intro {
+      margin: -6px 0 20px;
+      color: var(--muted);
+      font-size: 14.5px;
     }
 
     .steps {
@@ -329,6 +383,30 @@
       border-color: var(--sage-border);
     }
 
+    .inline-link {
+      color: var(--cedar);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      background: none;
+      border: 0;
+      padding: 0;
+      font: inherit;
+    }
+
+    .code-chip {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: var(--alcove);
+      border: 1px solid var(--rule-strong);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
     .note {
       margin-top: 16px;
       padding: 12px 14px;
@@ -365,6 +443,78 @@
     }
 
     .ios-tip strong { color: var(--ink); }
+
+    /* Visual join-a-challenge walkthrough */
+    .visual-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .visual-step {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 230px;
+      gap: 20px;
+      align-items: center;
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--canvas);
+      border: 1px solid var(--rule);
+    }
+
+    .visual-step-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .visual-step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .visual-step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--cedar);
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .visual-step-num.is-tip {
+      background: var(--terracotta);
+    }
+
+    .visual-step h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .visual-step p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .zoom-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+      text-align: center;
+    }
 
     /* Quick start & preview */
     .stack {
@@ -421,13 +571,17 @@
 
     .plate {
       background: var(--alcove);
-      padding: 10px;
+      padding: 9px;
       border-radius: 14px;
+      border: 1px solid var(--rule);
       cursor: zoom-in;
-      transition: transform 160ms ease;
+      transition: transform 160ms ease, border-color 160ms ease;
     }
 
-    .plate:hover { transform: translateY(-2px); }
+    .plate:hover {
+      transform: translateY(-2px);
+      border-color: var(--cedar);
+    }
 
     .plate img {
       display: block;
@@ -483,7 +637,7 @@
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(25, 20, 16, 0.86);
+      background: rgba(25, 20, 16, 0.88);
       display: none;
       align-items: center;
       justify-content: center;
@@ -501,12 +655,15 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .hero { align-items: flex-start; }
       .hero-icon { width: 58px; height: 58px; border-radius: 14px; }
+      .guide-tab { font-size: 13.5px; padding: 10px 10px; }
+      .guide-tab .tab-badge { display: none; }
       .tips-grid { grid-template-columns: 1fr; }
       .preview-card { grid-template-columns: 1fr; }
-      .plate { max-width: 240px; margin: 0 auto; }
+      .visual-step { grid-template-columns: 1fr; gap: 14px; }
+      .plate { max-width: 260px; margin: 0 auto; }
     }
   </style>
 </head>
@@ -528,88 +685,103 @@
       </div>
     </section>
 
-    <div class="platform-switch" role="tablist" aria-label="Choose your device">
-      <button class="platform-tab" id="tab-android" role="tab" aria-selected="true" aria-controls="panel-android" type="button">
-        Android App
+    <!-- TOP-LEVEL TABS -->
+    <div class="guide-tabs" role="tablist" aria-label="Folio guide sections">
+      <button class="guide-tab" id="guide-tab-install" role="tab" aria-selected="true" aria-controls="guide-panel-install" type="button">
+        <span>Install Folio</span>
+        <span class="tab-badge">3 steps</span>
       </button>
-      <button class="platform-tab" id="tab-web" role="tab" aria-selected="false" aria-controls="panel-web" type="button">
-        iPhone &amp; Web
+      <button class="guide-tab" id="guide-tab-join" role="tab" aria-selected="false" aria-controls="guide-panel-join" type="button">
+        <span>Join a Challenge</span>
+        <span class="tab-badge">Visual guide</span>
       </button>
     </div>
 
-    <div class="stack">
-      <!-- ANDROID FLOW -->
-      <section class="card" id="panel-android" role="tabpanel" aria-labelledby="tab-android">
-        <div class="section-head">
-          <h2 class="section-title">Install on Android</h2>
-          <span class="section-sub">3 STEPS · GOOGLE PLAY</span>
+    <!-- TAB 1: INSTALL FOLIO -->
+    <div class="stack" id="guide-panel-install" role="tabpanel" aria-labelledby="guide-tab-install">
+      <div>
+        <div class="platform-switch" role="tablist" aria-label="Choose your device">
+          <button class="platform-tab" id="tab-android" role="tab" aria-selected="true" aria-controls="panel-android" type="button">
+            Android App
+          </button>
+          <button class="platform-tab" id="tab-web" role="tab" aria-selected="false" aria-controls="panel-web" type="button">
+            iPhone &amp; Web
+          </button>
         </div>
 
-        <div class="steps">
-          <div class="step is-next" id="step-1">
-            <div class="step-num" id="step-1-num">1</div>
-            <div class="step-body">
-              <h3 class="step-title">Join the Early Access Google Group</h3>
-              <p class="step-desc">One-time step so Google Play unlocks the app for your account. Make sure you join using the same Gmail signed into Play Store.</p>
-              <div class="step-actions">
-                <a class="btn btn-primary" id="btn-step-1" href="https://groups.google.com/g/greymatterlabs-testers" target="_blank" rel="noopener">
-                  Join Google Group ↗
-                </a>
+        <!-- ANDROID FLOW -->
+        <section class="card" id="panel-android" role="tabpanel" aria-labelledby="tab-android">
+          <div class="section-head">
+            <h2 class="section-title">Install on Android</h2>
+            <span class="section-sub">3 STEPS · GOOGLE PLAY</span>
+          </div>
+
+          <div class="steps">
+            <div class="step is-next" id="step-1">
+              <div class="step-num" id="step-1-num">1</div>
+              <div class="step-body">
+                <h3 class="step-title">Join the Early Access Google Group</h3>
+                <p class="step-desc">One-time step so Google Play unlocks the app for your account. Make sure you join using the same Gmail signed into Play Store.</p>
+                <div class="step-actions">
+                  <a class="btn btn-primary" id="btn-step-1" href="https://groups.google.com/g/greymatterlabs-testers" target="_blank" rel="noopener">
+                    Join Google Group ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="step" id="step-2">
+              <div class="step-num" id="step-2-num">2</div>
+              <div class="step-body">
+                <h3 class="step-title">Opt in to Folio Early Access</h3>
+                <p class="step-desc">Open the Google Play testing page and tap <strong>Become a tester</strong>.</p>
+                <div class="step-actions">
+                  <a class="btn btn-outline" id="btn-step-2" href="https://play.google.com/apps/testing/com.greymatterlabs.folio" target="_blank" rel="noopener">
+                    Become a Tester ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="step" id="step-3">
+              <div class="step-num" id="step-3-num">3</div>
+              <div class="step-body">
+                <h3 class="step-title">Install Folio from Google Play</h3>
+                <p class="step-desc">Open Folio on the Play Store and tap <strong>Install</strong>.</p>
+                <div class="step-actions">
+                  <a class="btn btn-outline" id="btn-step-3" href="https://play.google.com/store/apps/details?id=com.greymatterlabs.folio" target="_blank" rel="noopener">
+                    Open Play Store ↗
+                  </a>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="step" id="step-2">
-            <div class="step-num" id="step-2-num">2</div>
-            <div class="step-body">
-              <h3 class="step-title">Opt in to Folio Early Access</h3>
-              <p class="step-desc">Open the Google Play testing page and tap <strong>Become a tester</strong>.</p>
-              <div class="step-actions">
-                <a class="btn btn-outline" id="btn-step-2" href="https://play.google.com/apps/testing/com.greymatterlabs.folio" target="_blank" rel="noopener">
-                  Become a Tester ↗
-                </a>
-              </div>
+          <div class="note">
+            <strong>See "Item not found" on Play Store?</strong> Check that Google Play is signed into the exact Gmail you used in Step 1, or wait a minute after joining the group and tap Step 3 again. You can also use the <a href="https://folio-greymatter.web.app" target="_blank" rel="noopener" class="inline-link">web app</a> anytime.
+          </div>
+        </section>
+
+        <!-- IPHONE & WEB FLOW -->
+        <section class="card hidden" id="panel-web" role="tabpanel" aria-labelledby="tab-web">
+          <div class="section-head">
+            <h2 class="section-title">Open on iPhone, iPad &amp; Desktop</h2>
+            <span class="section-sub">INSTANT · NO DOWNLOAD</span>
+          </div>
+
+          <div class="web-hero">
+            <p>Use Folio directly in your browser. Your shelf, reading logs, insights, and group challenges sync automatically with the Android app.</p>
+            <div class="step-actions">
+              <a class="btn btn-primary" href="https://folio-greymatter.web.app" target="_blank" rel="noopener">
+                Open Folio Web App ↗
+              </a>
+            </div>
+            <div class="ios-tip">
+              <strong>Install on iPhone or iPad:</strong> Open Folio in Safari, tap the <strong>Share</strong> icon, then choose <strong>Add to Home Screen</strong>.
             </div>
           </div>
-
-          <div class="step" id="step-3">
-            <div class="step-num" id="step-3-num">3</div>
-            <div class="step-body">
-              <h3 class="step-title">Install Folio from Google Play</h3>
-              <p class="step-desc">Open Folio on the Play Store and tap <strong>Install</strong>.</p>
-              <div class="step-actions">
-                <a class="btn btn-outline" id="btn-step-3" href="https://play.google.com/store/apps/details?id=com.greymatterlabs.folio" target="_blank" rel="noopener">
-                  Open Play Store ↗
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="note">
-          <strong>See "Item not found" on Play Store?</strong> Check that Google Play is signed into the exact Gmail you used in Step 1, or wait a minute after joining the group and tap Step 3 again. You can also use the <a href="https://folio-greymatter.web.app" target="_blank" rel="noopener" style="color: var(--cedar); font-weight: 700;">web app</a> anytime.
-        </div>
-      </section>
-
-      <!-- IPHONE & WEB FLOW -->
-      <section class="card hidden" id="panel-web" role="tabpanel" aria-labelledby="tab-web">
-        <div class="section-head">
-          <h2 class="section-title">Open on iPhone, iPad &amp; Desktop</h2>
-          <span class="section-sub">INSTANT · NO DOWNLOAD</span>
-        </div>
-
-        <div class="web-hero">
-          <p>Use Folio directly in your browser. Your shelf, reading logs, insights, and group challenges sync automatically with the Android app.</p>
-          <div class="step-actions">
-            <a class="btn btn-primary" href="https://folio-greymatter.web.app" target="_blank" rel="noopener">
-              Open Folio Web App ↗
-            </a>
-          </div>
-          <div class="ios-tip">
-            <strong>Install on iPhone or iPad:</strong> Open Folio in Safari, tap the <strong>Share</strong> icon, then choose <strong>Add to Home Screen</strong>.
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <!-- QUICK START -->
       <section class="card">
@@ -619,8 +791,8 @@
         </div>
         <div class="tips-grid">
           <div class="tip-tile">
-            <div class="tip-label">Join a group challenge</div>
-            <p>Open the <strong>Challenges</strong> tab, tap <strong>Join</strong>, and enter the invite code shared in your group chat.</p>
+            <div class="tip-label">Have a challenge code?</div>
+            <p>Follow the <button type="button" class="inline-link" data-switch-guide="join">Join a Challenge visual guide →</button> to enter your group's invite code in 30 seconds.</p>
           </div>
           <div class="tip-tile">
             <div class="tip-label">Move from Goodreads</div>
@@ -631,7 +803,7 @@
 
       <!-- PREVIEW -->
       <section class="card preview-card">
-        <div class="plate" id="preview-plate" data-zoom="../assets/folio-shot-01.webp">
+        <div class="plate" data-zoom="../assets/folio-shot-01.webp">
           <img src="../assets/folio-shot-01.webp" alt="Folio reading tracker screenshot" loading="lazy" />
         </div>
         <div>
@@ -641,6 +813,87 @@
             <li><strong>Your wooden bookshelf:</strong> Track books, articles, and comics across Want to Read, Reading, Finished, and DNF.</li>
             <li><strong>Free and private:</strong> Zero ads, zero in-app purchases, and works offline.</li>
           </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 2: JOIN A CHALLENGE -->
+    <div class="stack hidden" id="guide-panel-join" role="tabpanel" aria-labelledby="guide-tab-join">
+      <section class="card">
+        <div class="section-head">
+          <h2 class="section-title">Join a Challenge with a Code</h2>
+          <span class="section-sub">3 STEPS · ILLUSTRATED</span>
+        </div>
+        <p class="section-intro">Already have an invite code from your friend or reading group (like <span class="code-chip">FOLIO-FEB26</span>)? Follow these quick steps inside Folio. Tap any screenshot to enlarge.</p>
+
+        <div class="visual-steps">
+          <article class="visual-step">
+            <div class="visual-step-copy">
+              <div class="visual-step-header">
+                <span class="visual-step-num">1</span>
+                <h3>Open Challenges and tap Join</h3>
+              </div>
+              <p>Sign in to Folio, switch to the <strong>Challenges</strong> tab in the bottom bar, and tap the <strong>Join</strong> button at the top right.</p>
+            </div>
+            <div>
+              <div class="plate" data-zoom="../assets/folio-join-01.webp">
+                <img src="../assets/folio-join-01.webp" alt="Step 1: Open the Challenges tab and tap Join" loading="lazy" />
+              </div>
+              <div class="zoom-hint">Tap to zoom</div>
+            </div>
+          </article>
+
+          <article class="visual-step">
+            <div class="visual-step-copy">
+              <div class="visual-step-header">
+                <span class="visual-step-num">2</span>
+                <h3>Paste your invite code and tap Find</h3>
+              </div>
+              <p>Copy the invite code from your chat, paste it into the <strong>Join by Invite Code</strong> field, and tap <strong>Find</strong>. Codes are not case-sensitive.</p>
+            </div>
+            <div>
+              <div class="plate" data-zoom="../assets/folio-join-02.webp">
+                <img src="../assets/folio-join-02.webp" alt="Step 2: Paste your invite code and tap Find" loading="lazy" />
+              </div>
+              <div class="zoom-hint">Tap to zoom</div>
+            </div>
+          </article>
+
+          <article class="visual-step">
+            <div class="visual-step-copy">
+              <div class="visual-step-header">
+                <span class="visual-step-num">3</span>
+                <h3>Pick your mode and tap Join</h3>
+              </div>
+              <p>Check the challenge name and dates. If the challenge uses a pool, choose <strong>Pledged</strong> (or <strong>Free Reader</strong> to track without pledging), then tap <strong>Join</strong> to enter.</p>
+            </div>
+            <div>
+              <div class="plate" data-zoom="../assets/folio-join-03.webp">
+                <img src="../assets/folio-join-03.webp" alt="Step 3: Choose Pledged or Free Reader and tap Join" loading="lazy" />
+              </div>
+              <div class="zoom-hint">Tap to zoom</div>
+            </div>
+          </article>
+
+          <article class="visual-step">
+            <div class="visual-step-copy">
+              <div class="visual-step-header">
+                <span class="visual-step-num is-tip">i</span>
+                <h3>Check the challenge rules anytime</h3>
+              </div>
+              <p>Once you are in, open the challenge and tap the <strong>i</strong> icon at the top right to see daily page minimums, window dates, grace days, penalty examples, and pool terms at a glance.</p>
+            </div>
+            <div>
+              <div class="plate" data-zoom="../assets/folio-join-04.webp">
+                <img src="../assets/folio-join-04.webp" alt="Tip: Tap the info icon at the top of a challenge to view rules" loading="lazy" />
+              </div>
+              <div class="zoom-hint">Tap to zoom</div>
+            </div>
+          </article>
+        </div>
+
+        <div class="note">
+          <strong>Need the app first?</strong> Switch to the <button type="button" class="inline-link" data-switch-guide="install">Install Folio tab</button> for Android setup, or jump straight into the <a href="https://folio-greymatter.web.app" target="_blank" rel="noopener" class="inline-link">Folio web app ↗</a> on any phone or computer.
         </div>
       </section>
     </div>
@@ -662,6 +915,48 @@
 
   <script>
     (function () {
+      // Top-level guide tabs (Install Folio vs Join a Challenge)
+      const guideTabInstall = document.getElementById("guide-tab-install");
+      const guideTabJoin = document.getElementById("guide-tab-join");
+      const guidePanelInstall = document.getElementById("guide-panel-install");
+      const guidePanelJoin = document.getElementById("guide-panel-join");
+
+      function selectGuide(which, updateHash) {
+        const isJoin = which === "join";
+        guideTabInstall.setAttribute("aria-selected", String(!isJoin));
+        guideTabJoin.setAttribute("aria-selected", String(isJoin));
+        guidePanelInstall.classList.toggle("hidden", isJoin);
+        guidePanelJoin.classList.toggle("hidden", !isJoin);
+        if (updateHash) {
+          try {
+            history.replaceState(null, "", isJoin ? "#join" : "#install");
+          } catch (_) {}
+        }
+      }
+
+      guideTabInstall.addEventListener("click", () => selectGuide("install", true));
+      guideTabJoin.addEventListener("click", () => selectGuide("join", true));
+
+      document.querySelectorAll("[data-switch-guide]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectGuide(btn.getAttribute("data-switch-guide"), true);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      function syncGuideFromHash() {
+        const hash = (window.location.hash || "").toLowerCase();
+        if (hash === "#join" || hash === "#join-challenge") {
+          selectGuide("join", false);
+        } else if (hash === "#install") {
+          selectGuide("install", false);
+        }
+      }
+
+      syncGuideFromHash();
+      window.addEventListener("hashchange", syncGuideFromHash);
+
+      // Sub-platform tabs inside Install Folio
       const tabAndroid = document.getElementById("tab-android");
       const tabWeb = document.getElementById("tab-web");
       const panelAndroid = document.getElementById("panel-android");
@@ -744,13 +1039,14 @@
 
       renderSteps();
 
-      // Lightbox zoom
+      // Lightbox zoom for every screenshot plate
       const lb = document.getElementById("lightbox");
       const lbImg = document.getElementById("lb-img");
-      const plate = document.getElementById("preview-plate");
-      plate.addEventListener("click", () => {
-        lbImg.src = plate.getAttribute("data-zoom");
-        lb.classList.add("open");
+      document.querySelectorAll(".plate[data-zoom]").forEach((plate) => {
+        plate.addEventListener("click", () => {
+          lbImg.src = plate.getAttribute("data-zoom");
+          lb.classList.add("open");
+        });
       });
       lb.addEventListener("click", () => lb.classList.remove("open"));
       document.addEventListener("keydown", (e) => {
